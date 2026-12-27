@@ -799,7 +799,7 @@ Use an exclamation mark `!` before the link syntax.
 
 ## Output
 
-
+![GitHub Logo](https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png)
 
 ## Example 2: Local Repository Image
 
@@ -827,13 +827,23 @@ To display the Docker image:
 ![Docker Logo](images/docker.png)
 ```
 
+## Output
+
+![Linux Logo](images/linux.png)
+
+![Docker Logo](images/docker.png)
+
 ## Example 3: Image with Link
 
 You can also make an image clickable.
 
 ```
-[![GitHub](images/github.png)](https://github.com)
+[![Linux Logo](images/linux.png)](https://github.com)
 ```
+
+## Output
+
+[![Linux Logo](images/linux.png)](https://github.com)
 
 **Remember:**
 
