@@ -1,4 +1,4 @@
-Below is a complete, beginner-friendly **Markdown Tutorial – README.md** covering all 16 topics in your list.
+iBelow is a complete, beginner-friendly **Markdown Tutorial – README.md** covering all 16 topics in your list.
 
 It is designed for your GitHub/GitLab learning repository. Students can read it directly on GitHub, copy the examples, and practise Markdown step by step.
 
@@ -426,12 +426,12 @@ Use two tilde symbols `~~` on both sides of the text.
 ## Syntax
 
 ```
-~~This text is removed.~~
+~This text is removed.~~
 ```
 
 ## Output
 
-~~This text is removed.~~
+~This text is removed.~~
 
 ## Example
 
@@ -1120,3 +1120,4 @@ git push -u origin main
 Replace `YOUR_USERNAME` with your GitHub username.
 
 **Reference:** [Official GitHub Markdown documentation](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax?utm_source=chatgpt.com).
+

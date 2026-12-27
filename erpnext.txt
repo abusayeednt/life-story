@@ -1,0 +1,711 @@
+# ---------------- Git staging ---------------- #
+> First, understand one important thing:
+> `**Git staging means selecting which files you want to include in your next commit.**`
+
+1. git add file_name
+`**Meaning:** Add only one specific file to the staging area.`
+
+# Example:
+Suppose your project contains:
+
+my-project/
+ index.html
+ style.css
+ script.js
+ README.md
+
+# You modified three files:
+- index.html
+- style.css
+- script.js
+
+# Now you run following command:
+git add index.html
+
+`**Result:**` Only `index.html` goes to the staging area.
+`The other two files remain unstaged.`
+
+
+2. git add -A [A is shorthand for -all. Stage all changed file in directory and sub-directories]
+
+**Meaning:** Stage all changes in the entire repository, including subdirectories.
+
+`-A` means `--all`.
+Example:
+
+```plaintext
+my-project/
+├── index.html
+├── style.css
+└── images/
+    └── logo.png
+```
+
+Suppose you:
+
+- Modified `index.html`.
+- Modified `style.css`.
+- Added `logo.png`.
+- Deleted another file.
+
+Run:
+
+```bash
+git add -A
+```
+
+**Result:** Git stages all additions, modifications and deletions throughout the repository.
+
+
+
+3. git add . -> stall all changed file in directory but not sub-directories.
+**Meaning:** Stage changes under the current directory, including its subdirectories.
+
+**Important correction:** Your original explanation says it does not include subdirectories. That is incorrect.
+
+Example:
+
+```plaintext
+my-project/
+├── index.html
+├── style.css
+└── images/
+    └── logo.png
+```
+
+You are currently inside `my-project`.
+
+Run:
+
+```bash
+git add .
+```
+
+**Result:** Changes to files in the current directory and its subdirectories are staged.
+
+
+
+4. git add *.js (directory wildcard)
+**Meaning:** Stage JavaScript files matching the wildcard in the current directory.
+
+Example:
+
+```plaintext
+my-project/
+├── index.js
+├── app.js
+├── style.css
+└── scripts/
+    ├── main.js
+    └── test.js
+```
+
+Run:
+
+```bash
+git add *.js
+```
+
+**Result:** Typically stages:
+
+```plaintext
+index.js
+app.js
+```
+
+It does not recursively select JavaScript files in subdirectories.
+
+
+
+5. git add **/*.js (directory and sub-directories wildcard)
+**Meaning:** Select JavaScript files in subdirectories recursively (depending on your shell's wildcard settings).
+
+Example:
+
+```plaintext
+my-project/
+├── index.js
+├── app.js
+└── scripts/
+    ├── main.js
+    └── test.js
+```
+
+Run:
+
+```bash
+git add **/*.js
+```
+
+**Result:** With recursive globbing enabled, it selects JavaScript files in subdirectories.
+
+Note: Shell wildcard behavior varies. For a reliable Git-based recursive selection, you can use:
+
+```bash
+git add '*.js'
+```
+
+This matches JavaScript files throughout the repository using Git pathspec matching.
+
+## **Quick comparison**
+
+| Command              | What it stages                                 |
+| -------------------- | ---------------------------------------------- |
+| `git add index.html` | One specific file                              |
+| `git add -A`         | All changes in repository                      |
+| `git add .`          | All changes under current directory            |
+| `git add *.js`       | Matching JS files in current directory         |
+| `git add **/*.js`    | JS files in subdirectories, depending on shell |
+
+## **Practice in your Ubuntu 24.04 Linux server**
+
+Let's do a small practical exercise.
+
+**Step 1: Create a project**
+
+```bash
+mkdir git-practice
+cd git-practice
+git init
+```
+
+**Step 2: Create three files**
+
+```bash
+touch index.html style.css script.js
+```
+
+**Step 3: Check Git status**
+
+```bash
+git status
+```
+
+**Step 4: Stage only one file**
+
+```bash
+git add index.html
+```
+
+**Step 5: Check staging status**
+
+```bash
+git status
+```
+
+You will see `index.html` under:
+
+```plaintext
+Changes to be committed:
+```
+
+The other files will remain under:
+
+```plaintext
+Untracked files:
+```
+
+**Step 6: Stage everything**
+
+```bash
+git add -A
+```
+
+**Step 7: Check again**
+
+```bash
+git status
+```
+
+Now all three files are staged.
+
+**Step 8: Commit**
+
+```bash
+git commit -m "My first commit"
+```
+
+**Remember this Git workflow**
+
+**Working Directory**
+
+Create or modify files
+
+`git add`
+
+**Staging Area**
+
+Select changes for commit
+
+`git commit`
+
+**Git Repository**
+
+Changes saved in Git history
+
+## **Test your understanding**
+
+**Question 1. Which command stages only index.html?**
+
+git add -A
+
+git add index.html
+
+git commit index.html
+
+Correct! git add index.html stages only that specific file.
+
+**Question 2. Which command stages all changes in the repository?**
+
+git add -A
+
+git add \*.js
+
+git add index.html
+
+Correct! git add -A stages additions, modifications and deletions throughout the repository.
+
+**Question 3. Does git add . include subdirectories?**
+
+Yes
+
+No
+
+Correct! Yes. It stages changes under the current directory, including subdirectories.
+
+Check my answers
+
+**Your score: 3/3**
+
+My recommendation: During your Git learning, become comfortable with `git add`, `git status`, `git diff`, and `git commit` first. These are essential everyday commands for DevOps engineers.
+# ---------------- Git unstaging ---------------- #
+First, understand one important thing:
+
+**Unstaging means removing a file from the staging area without deleting the actual file or losing your changes.**
+
+For example:
+
+1. You modify `index.html`.
+2. You run `git add index.html`.
+3. The file goes into the staging area.
+4. You change your mind and don't want to commit it yet.
+5. You use `git restore --staged index.html` to unstage it.
+
+## **1.&#x20;**`git restore --staged file_name`
+
+**Meaning:** Remove a specific file from the staging area.
+
+Example:
+
+```bash
+git add index.html
+```
+
+Now check:
+
+```bash
+git status
+```
+
+You will see:
+
+```plaintext
+Changes to be committed:
+    modified: index.html
+```
+
+Now unstage it:
+
+```bash
+git restore --staged index.html
+```
+
+Check again:
+
+```bash
+git status
+```
+
+Result:
+
+```plaintext
+Changes not staged for commit:
+    modified: index.html
+```
+
+
+
+Important
+
+&#x20;Your changes are still there. Only staging is removed.
+
+
+
+## **2.&#x20;**`git restore --staged .`
+
+**Meaning:** Unstage all staged changes under the current directory.
+
+Example:
+
+You staged three files:
+
+```bash
+git add -A
+```
+
+Your staging area contains:
+
+```plaintext
+index.html
+style.css
+script.js
+```
+
+Now run:
+
+```bash
+git restore --staged .
+```
+
+**Result:** All three files are removed from staging, but your modifications remain in your working directory.
+
+## **3.&#x20;**`git reset HEAD file_name`
+
+**Meaning:** Another way to unstage a specific file.
+
+Example:
+
+```bash
+git add index.html
+```
+
+Unstage it:
+
+```bash
+git reset HEAD index.html
+```
+
+This also removes `index.html` from the staging area without deleting your changes.
+
+Note: `git restore --staged` is the modern recommended command.
+
+## **4.&#x20;**`git reset`
+
+**Meaning:** Unstage all staged changes (in the default mixed mode).
+
+Example:
+
+```bash
+git add -A
+git reset
+```
+
+All staged changes become unstaged. Your working files remain unchanged.
+
+## **Quick comparison**
+
+| Command                          | Purpose                                   |
+| -------------------------------- | ----------------------------------------- |
+| `git restore --staged file_name` | Unstage one file                          |
+| `git restore --staged .`         | Unstage all files under current directory |
+| `git reset HEAD file_name`       | Older alternative to unstage one file     |
+| `git reset`                      | Unstage all staged changes                |
+
+## **Practical exercise on Ubuntu 24.04**
+
+Let's practice.
+
+**Step 1: Create a project**
+
+```bash
+mkdir git-unstaging
+cd git-unstaging
+git init
+```
+
+**Step 2: Create files**
+
+```bash
+touch index.html style.css script.js
+```
+
+**Step 3: Stage all files**
+
+```bash
+git add -A
+```
+
+**Step 4: Check status**
+
+```bash
+git status
+```
+
+All three files should be staged.
+
+**Step 5: Unstage only one file**
+
+```bash
+git restore --staged index.html
+```
+
+**Step 6: Check status again**
+
+```bash
+git status
+```
+
+You should see:
+
+```plaintext
+Changes to be committed:
+    new file: style.css
+    new file: script.js
+
+Untracked files:
+    index.html
+```
+
+**Step 7: Unstage everything**
+
+```bash
+git restore --staged .
+```
+
+Now all three files should be unstaged.
+
+## **Understand the difference: Git add vs Git unstage**
+
+**Working Directory**
+
+Your modified files
+
+git add
+
+Move changes into staging
+
+git restore --staged
+
+Move changes out of staging
+
+**Staging Area**
+
+Files selected for the next commit
+
+## **Important: Don't confuse these commands!**
+
+| Command                     | What happens                                 |
+| --------------------------- | -------------------------------------------- |
+| `git restore --staged file` | Unstages file, keeps changes                 |
+| `git restore file`          | Discards unstaged changes in file            |
+| `git reset --hard`          | Discards staged and unstaged tracked changes |
+
+**My recommendation:** Remember these two commands:
+
+```bash
+# Stage a file
+git add index.html
+
+# Unstage a file
+git restore --staged index.html
+```
+
+These two commands are essential for your daily Git and DevOps work.
+
+
+# ---------------- `git restore --staged note.md` VS `git rm --cached note.md` ---------------- #
+Both commands remove `note.md` from the Git staging area, but **they have different purposes and behaviors.**
+
+The main difference:
+
+- `git restore --staged`: Unstage a file but keep it tracked by Git.
+- `git rm --cached`: Remove a file from Git tracking while keeping the physical file on your computer.
+
+## **1.&#x20;**`git restore --staged note.md`
+
+**Meaning:** Remove `note.md` from the staging area. Keep the file in your project and continue tracking it with Git.
+
+Example:
+
+```bash
+git add note.md
+```
+
+Now check:
+
+```bash
+git status
+```
+
+Output:
+
+```plaintext
+Changes to be committed:
+    new file: note.md
+```
+
+Now run:
+
+```bash
+git restore --staged note.md
+```
+
+Check again:
+
+```bash
+git status
+```
+
+Output:
+
+```plaintext
+Untracked files:
+    note.md
+```
+
+The file still exists on your computer. It is simply no longer staged.
+
+## **2.&#x20;**`git rm --cached note.md`
+
+**Meaning:** Remove `note.md` from Git's index (tracking/staging), but keep the physical file on your computer.
+
+Example:
+
+```bash
+git add note.md
+```
+
+Now run:
+
+```bash
+git rm --cached note.md
+```
+
+Output:
+
+```plaintext
+rm 'note.md'
+```
+
+Check:
+
+```bash
+git status
+```
+
+You will see something like:
+
+```plaintext
+Changes to be committed:
+    deleted: note.md
+
+Untracked files:
+    note.md
+```
+
+**Important:** Git stages the removal of the file from the repository, but does not delete the physical file.
+
+If you commit this change, the file will be removed from the next repository version, but it will remain on your computer.
+
+## **3. Quick comparison**
+
+| Feature                               | `git restore --staged` | `git rm --cached`       |
+| ------------------------------------- | ---------------------- | ----------------------- |
+| Remove from staging                   | Yes                    | Yes                     |
+| Keep physical file                    | Yes                    | Yes                     |
+| Stage file deletion                   | No                     | Yes, if already tracked |
+| Remove from Git tracking after commit | No                     | Yes                     |
+| Main purpose                          | Unstage changes        | Stop tracking a file    |
+
+## **4. Practical example: Why use&#x20;**`git rm --cached`**?**
+
+Imagine you accidentally committed a configuration file containing local settings:
+
+```plaintext
+my-project/
+├── index.html
+├── style.css
+└── config.env
+```
+
+You want to keep `config.env` on your Ubuntu server but stop tracking it in Git.
+
+Run:
+
+```bash
+git rm --cached config.env
+```
+
+Then add it to `.gitignore`:
+
+```bash
+echo "config.env" >> .gitignore
+```
+
+Stage and commit:
+
+```bash
+git add .gitignore
+git commit -m "Stop tracking config.env"
+```
+
+Now Git will stop tracking `config.env` in future commits, while the physical file remains on your server.
+
+Security note
+
+If `config.env` contains passwords, API keys or secrets that were already committed, removing it from tracking does not erase the secrets from Git history. Rotate those credentials.
+
+## **5. Visual understanding**
+
+**Command A:&#x20;**`git restore --staged note.md`
+
+**Working Directory**
+
+File exists
+
+Unstage only
+
+**Git Index**
+
+File is no longer staged
+
+**Command B:&#x20;**`git rm --cached note.md`
+
+**Working Directory**
+
+File exists
+
+Remove from Git index
+
+**Git Index**
+
+Removal is staged for next commit
+
+## **6. Test your understanding**
+
+**1. You staged note.md but want to unstage it without deleting or removing it from Git tracking. Which command?**
+
+git rm --cached note.md
+
+git restore --staged note.md
+
+
+
+**2. You want to keep config.env on your server but stop tracking it in Git after committing. Which command?**
+
+git restore --staged config.env
+
+git rm --cached config.env
+
+
+
+Check answers
+
+**My recommendation for learning Git:**
+
+Remember this simple rule:
+
+- `git restore --staged` = Undo staging.
+- `git rm --cached` = Stop tracking a file (after commit).
+
+Both are useful in everyday DevOps work.
